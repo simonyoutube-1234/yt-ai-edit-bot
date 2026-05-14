@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.env
+
+# Secrets & Credentials (NIEMALS ins Repo!)
+client_secrets.json
+token.json
+
+# Generated files
+output/
+temp/
+logs/
+music/
+
+# OS
+.DS_Store
+Thumbs.db

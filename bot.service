@@ -1,0 +1,22 @@
+# Systemd service to run the bot automatically on server start
+# Install: sudo cp bot.service /etc/systemd/system/ytbot.service
+#          sudo systemctl enable ytbot
+#          sudo systemctl start ytbot
+
+[Unit]
+Description=YouTube AI Edit Bot
+After=network.target ollama.service
+Requires=ollama.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/yt-bot
+ExecStart=/opt/yt-bot/venv/bin/python main.py
+Restart=on-failure
+RestartSec=30
+StandardOutput=append:/opt/yt-bot/logs/service.log
+StandardError=append:/opt/yt-bot/logs/service.log
+
+[Install]
+WantedBy=multi-user.target

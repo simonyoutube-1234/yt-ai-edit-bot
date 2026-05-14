@@ -1,0 +1,47 @@
+ollama:
+  model: "llama3.2:3b"
+  host: "http://localhost:11434"
+
+search:
+  # How many source videos to download per edit
+  max_source_videos: 4
+  # Only download videos between these lengths (seconds)
+  min_duration: 20
+  max_duration: 900
+  # Prefer videos with many views
+  sort_by: "viewCount"
+
+editing:
+  # Target length of the finished edit (seconds)
+  output_duration: 55
+  # Length range for each clip taken from source videos
+  clip_min_duration: 3
+  clip_max_duration: 9
+  # Visual effects (requires only CPU + FFmpeg)
+  color_grade: true       # boost saturation + contrast
+  add_music: false        # set true if you have MP3s in ./music/
+  music_volume: 0.25      # relative to original audio (0.0 = mute original)
+  add_watermark: true
+  watermark_text: "@YourChannel"
+
+youtube:
+  # YouTube category IDs: 22=People&Blogs, 17=Sports, 10=Music, 20=Gaming
+  category_id: "22"
+  # "public", "unlisted", or "private"
+  privacy_status: "public"
+  # Add these tags to every upload
+  default_tags:
+    - "edit"
+    - "shorts"
+    - "viral"
+
+paths:
+  output_dir: "./output"
+  temp_dir: "./temp"
+  music_dir: "./music"
+  logs_dir: "./logs"
+  credentials: "./client_secrets.json"
+  token: "./token.json"
+
+# Daily upload time (24h format, server local time)
+schedule_time: "21:00"
